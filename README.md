@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/alianisreyesr/gxp-batch-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/alianisreyesr/gxp-batch-data-pipeline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/alianisreyesr/gxp-batch-data-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/alianisreyesr/gxp-batch-data-pipeline/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-2E7D32?style=flat)](https://github.com/alianisreyesr/gxp-batch-data-pipeline/releases/tag/v1.0.0)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-059669?style=flat&logo=githubpages&logoColor=white)](https://alianisreyesr.github.io/gxp-batch-data-pipeline/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-analytical%20warehouse-FFF000?style=flat&logo=duckdb&logoColor=black)](https://duckdb.org/)
 [![dbt](https://img.shields.io/badge/dbt-data%20transformations-FF694B?style=flat&logo=dbt&logoColor=white)](https://www.getdbt.com/)
@@ -13,13 +15,19 @@
 
 *Pharmaceutical batch telemetry pipeline with SQL quality gates, OOS evidence and dbt tests — synthetic data only.*
 
-[Run evidence](#run-evidence) · [Run evidence preview](#run-evidence-preview) · [Evidence verification](#evidence-verification) · [One-command pipeline](#one-command-pipeline) · [Case study](docs/CASE_STUDY.md) · [Data contract](docs/DATA_CONTRACT.md) · [Controls](#implemented-controls) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[**Live Demo**](https://alianisreyesr.github.io/gxp-batch-data-pipeline/) · [Preview](#portfolio-preview) · [Run evidence](#run-evidence) · [Evidence verification](#evidence-verification) · [One-command pipeline](#one-command-pipeline) · [Case study](docs/CASE_STUDY.md) · [Data contract](docs/DATA_CONTRACT.md) · [Security](SECURITY.md)
 
 </div>
 
 ---
 
 > **Portfolio safety boundary:** all records, telemetry, identifiers, thresholds, and scenarios in this repository are fictional and synthetically generated. This is educational portfolio software, not validated GxP software, and it must not be used for manufacturing, release, quality, or patient-safety decisions.
+
+## Portfolio preview
+
+![GxP Batch Data Pipeline interactive ALCOA+ quality gates and OOS evidence explorer](docs/assets/pipeline-overview.png)
+
+Explore the [**interactive quality-gate & OOS evidence preview**](https://alianisreyesr.github.io/gxp-batch-data-pipeline/) generated from `artifacts/run_manifest.json` and `artifacts/oos_evidence.json`.
 
 ## What this implements
 
