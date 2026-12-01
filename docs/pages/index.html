@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GxP Batch Data Pipeline — Synthetic Quality Gate Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --border: #1f2937; --text: #f3f4f6;
+      --muted: #9ca3af; --accent: #34d399; --warn: #fbbf24; --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
+    .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; font-weight: 600; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .sub { margin: 0; color: var(--muted); max-width: 680px; font-size: 14px; }
+    .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); text-decoration: none; display: inline-block; }
+    .pill.primary { border-color: #059669; color: #d1fae5; background: #064e3b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .card .lbl { font-size: 12px; color: var(--muted); }
+    .card .val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .fbtn { background: #0f172a; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .fbtn.active { border-color: var(--accent); color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .badge.ok { background: rgba(52,211,153,.15); color: #6ee7b7; }
+    .badge.oos { background: rgba(248,113,113,.16); color: #fca5a5; }
+    code { color: #93c5fd; font-size: 12px; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Data Engineering · ALCOA+ Quality Gates Demo</p>
+        <h1>GxP Batch Data Pipeline</h1>
+        <p class="sub">Interactive preview of synthetic batch telemetry run <code>run-b84c6c743b86d018</code> (DuckDB + dbt quality checks + OOS evidence tracking).</p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap;">
+        <span class="pill">Synthetic Telemetry Only</span>
+        <a class="pill primary" href="https://github.com/alianisreyesr/gxp-batch-data-pipeline" target="_blank" rel="noopener">View Repository</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card"><div class="lbl">Generated Rows (Seed 42)</div><div class="val">96</div></div>
+      <div class="card"><div class="lbl">Accepted Rows</div><div class="val">96</div></div>
+      <div class="card"><div class="lbl">Rejected Rows</div><div class="val">0</div></div>
+      <div class="card"><div class="lbl">OOS Flags Surfaced</div><div class="val" style="color:var(--warn);">2</div></div>
+      <div class="card"><div class="lbl">Batches Monitored</div><div class="val">3</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>ALCOA+ Quality Gate Checks</h2>
+      <table>
+        <thead><tr><th>Gate</th><th>ALCOA+ Principle</th><th>Contract Rule</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>gate_required_fields</code></td><td>Complete / Legible</td><td>No missing batch_id, phase, bioreactor_id, or numeric readings</td><td><span class="badge ok">PASS (96/96)</span></td></tr>
+          <tr><td><code>gate_utc_monotonic</code></td><td>Contemporaneous</td><td>Explicit UTC timestamps, monotonic sequence per batch</td><td><span class="badge ok">PASS (96/96)</span></td></tr>
+          <tr><td><code>gate_unique_record_key</code></td><td>Original / Consistent</td><td>Unique composite key across batch, bioreactor, phase, timestamp</td><td><span class="badge ok">PASS (96/96)</span></td></tr>
+          <tr><td><code>gate_cpp_cqa_ranges</code></td><td>Accurate</td><td>Flag out-of-specification CPP/CQA excursions to OOS evidence</td><td><span class="badge oos">2 OOS FLAGGED</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Batch Summary &amp; OOS Evidence</h2>
+      <div class="filters" id="batch-filters"></div>
+      <table>
+        <thead><tr><th>Batch</th><th>Phase</th><th>Parameter</th><th>Observed</th><th>Expected Range</th><th>Rule ID</th><th>Timestamp (UTC)</th></tr></thead>
+        <tbody id="oos-body"></tbody>
+      </table>
+      <p style="margin:12px 0 0; font-size:12px; color:var(--muted);">
+        Manifest SHA-256: <code>b84c6c743b86d018c9ce02d2648049924fee7e607d0f29906c5408d77416cb03</code>
+      </p>
+    </section>
+
+    <footer>
+      All records, telemetry, identifiers, thresholds, and scenarios are fictional and synthetically generated. Not validated GxP software.
+    </footer>
+  </div>
+
+  <script>
+    const OOS = [
+      { batch_id: "BATCH-0001", phase: "release_testing", parameter: "All CPPs / CQAs", observed_value: "In spec", expected_range: "Within limits", rule_id: "NONE", timestamp_utc: "2026-01-01T12:00:00Z", oos: false },
+      { batch_id: "BATCH-0002", phase: "fermentation", parameter: "temperature_c", observed_value: 39.2, expected_range: "35.0..38.0", rule_id: "CPP-TEMP-001", timestamp_utc: "2026-01-02T08:45:00Z", oos: true },
+      { batch_id: "BATCH-0003", phase: "release_testing", parameter: "assay_pct", observed_value: 87.5, expected_range: "90.0..105.0", rule_id: "CQA-ASSAY-001", timestamp_utc: "2026-01-04T03:45:00Z", oos: true }
+    ];
+
+    let filter = "ALL";
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    function render() {
+      const fwrap = document.getElementById("batch-filters");
+      fwrap.replaceChildren();
+      ["ALL", "OOS ONLY", "BATCH-0001", "BATCH-0002", "BATCH-0003"].forEach((name) => {
+        const b = el("button", `fbtn${filter === name ? " active" : ""}`, name);
+        b.addEventListener("click", () => { filter = name; render(); });
+        fwrap.append(b);
+      });
+
+      const rows = OOS.filter((r) => {
+        if (filter === "ALL") return true;
+        if (filter === "OOS ONLY") return r.oos;
+        return r.batch_id === filter;
+      });
+
+      const tbody = document.getElementById("oos-body");
+      tbody.replaceChildren();
+      rows.forEach((r) => {
+        const tr = el("tr");
+        const ruleCell = el("td");
+        ruleCell.append(el("span", `badge ${r.oos ? "oos" : "ok"}`, r.rule_id));
+        tr.append(
+          el("td", "", r.batch_id),
+          el("td", "", r.phase),
+          el("td", "", r.parameter),
+          el("td", "", String(r.observed_value)),
+          el("td", "", r.expected_range),
+          ruleCell,
+          el("td", "", r.timestamp_utc)
+        );
+        tbody.append(tr);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
